@@ -1,0 +1,36 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from factor_analyzer import FactorAnalyzer
+
+n_factors = 4
+
+fa_rotated = FactorAnalyzer(n_factors=n_factors, rotation='varimax', method='principal')
+fa_rotated.fit(X_scaled)
+
+factor_scores = fa_rotated.transform(X_scaled)
+factor_scores_df = pd.DataFrame(factor_scores, columns=[f'Фактор {i+1}' for i in range(n_factors)])
+factor_scores_df['Cultivator'] = df['Cultivator'].values
+
+pairs = [
+    ('Фактор 1', 'Фактор 2'),
+    ('Фактор 1', 'Фактор 3'),
+    ('Фактор 1', 'Фактор 4'),
+    ('Фактор 2', 'Фактор 3'),
+    ('Фактор 2', 'Фактор 4'),
+    ('Фактор 3', 'Фактор 4')
+]
+
+fig, axes = plt.subplots(2, 3, figsize=(18, 10))
+axes = axes.flatten()
+
+for ax, (x_col, y_col) in zip(axes, pairs):
+    sns.scatterplot(data=factor_scores_df, x=x_col, y=y_col, hue='Cultivator', 
+                    palette='viridis', ax=ax, alpha=0.7, edgecolor='k', linewidth=0.5)
+    ax.set_title(f'{x_col} vs {y_col}')
+    ax.legend(title='Сорт')
+    ax.grid(True, alpha=0.3)
+
+plt.tight_layout()
+plt.show()
