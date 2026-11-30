@@ -34,3 +34,31 @@ for ax, (x_col, y_col) in zip(axes, pairs):
 
 plt.tight_layout()
 plt.show()
+
+
+
+----------------------------------------------------
+
+
+
+factor_scores = fa_rotated.transform(X_scaled)
+
+scores_df = pd.DataFrame(factor_scores, columns=[f'Фактор {i+1}' for i in range(n_factors)])
+scores_df['Cultivator'] = df['Cultivator'].values
+
+print("Первые 10 образцов в пространстве новых факторов:")
+print(scores_df.head(10).round(3))
+
+
+---------------------------------------------------------------
+
+
+
+factor_corr = pd.DataFrame(factor_scores).corr()
+print("\nМатрица корреляций между факторными оценками (должна быть близка к единичной):")
+print(factor_corr.round(4))
+
+
+-------------------------------------------------------------------
+
+
